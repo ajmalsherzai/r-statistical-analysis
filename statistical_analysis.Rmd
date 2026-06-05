@@ -1,0 +1,71 @@
+---
+title: "R Statistical Analysis Project"
+author: "Ajmal Sherzai"
+output: html_document
+---
+
+# Project Overview
+
+This R Markdown project demonstrates basic statistical analysis using R. The analysis includes data exploration, visualization, regression modeling, ANOVA testing, and interpretation of results.
+
+# Load Libraries
+
+```{r}
+library(tidyverse)
+```
+
+
+```{r}
+sales_data <- data.frame(
+  marketing_spend = c(1200, 1500, 1800, 2000, 2200, 2500, 2800, 3000, 3300, 3600),
+  customer_visits = c(140, 160, 175, 190, 210, 230, 245, 260, 285, 310),
+  sales_revenue = c(8500, 9200, 10100, 11000, 12100, 13500, 14200, 15100, 16500, 17800),
+  region = c("North", "South", "East", "West", "North", "South", "East", "West", "North", "South")
+)
+```
+
+# View Data
+
+```{r}
+head(sales_data)
+summary(sales_data)
+```
+
+# Data Visualization
+
+```{r}
+ggplot(sales_data, aes(x = marketing_spend, y = sales_revenue)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Marketing Spend vs Sales Revenue",
+    x = "Marketing Spend",
+    y = "Sales Revenue"
+  )
+```
+
+# Regression Analysis
+
+```{r}
+model <- lm(sales_revenue ~ marketing_spend + customer_visits, data = sales_data)
+summary(model)
+```
+
+# Regression Interpretation
+
+The regression model examines how marketing spend and customer visits relate to sales revenue. If the p-values are below 0.05, the variables are considered statistically significant predictors of sales revenue.
+
+# ANOVA Test
+
+```{r}
+anova_model <- aov(sales_revenue ~ region, data = sales_data)
+summary(anova_model)
+```
+
+# ANOVA Interpretation
+
+The ANOVA test compares average sales revenue across different regions. If the p-value is below 0.05, there is evidence that at least one region has a different average sales revenue.
+
+# Business Conclusion
+
+This analysis shows how R can be used to explore data, create visualizations, run regression models, perform ANOVA testing, and explain results in a business context.
